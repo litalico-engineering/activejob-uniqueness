@@ -6,7 +6,7 @@ require 'sidekiq/api'
 module ActiveJob
   module Uniqueness
     def self.unlock_sidekiq_job!(job_data)
-      return unless job_data['class'] == 'ActiveJob::QueueAdapters::SidekiqAdapter::JobWrapper' # non ActiveJob jobs
+      return unless job_data['class'] == 'Sidekiq::ActiveJob::Wrapper' # non ActiveJob jobs
 
       job = ActiveJob::Base.deserialize(job_data.fetch('args').first)
 
